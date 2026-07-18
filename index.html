@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SupportGenius AI — Enterprise Customer Support Intelligence, Powered by AI</title>
+<meta name="description" content="SupportGenius AI is an enterprise AI platform that helps organizations automate customer support, assist service agents, and generate actionable service insights using AI and machine learning.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --teal: #0F766E;
+    --teal-hover: #115E59;
+    --teal-dark: #0B4F49;
+    --ocean: #0891B2;
+    --ocean-dark: #075E73;
+    --coral: #F97316;
+    --sky: #38BDF8;
+    --success: #22C55E;
+    --danger: #DC2626;
+    --bg: #F8FAFC;
+    --card: #FFFFFF;
+    --border: #E2E8F0;
+    --text: #111827;
+    --subtext: #64748B;
+    --display: 'Figtree', sans-serif;
+    --body: 'Inter', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+    --maxw: 1180px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a{color:inherit; text-decoration:none;}
+  img,svg{display:block; max-width:100%;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 28px;}
+  h1,h2,h3,h4{font-family:var(--display); font-weight:600; letter-spacing:-0.01em; line-height:1.18;}
+  .mono{font-family:var(--mono);}
+  :focus-visible{outline:2px solid var(--teal); outline-offset:3px;}
+
+  /* ---- Simple eyebrow label (plain text, colored rule, no pill/dot/glow) ---- */
+  .eyebrow{
+    display:block;
+    font-family:var(--body); font-size:12.5px; font-weight:700; letter-spacing:0.08em;
+    color: var(--teal);
+    text-transform:uppercase;
+    margin-bottom:14px;
+    border-left:3px solid var(--teal);
+    padding-left:10px;
+  }
+  .eyebrow.on-dark{ color:#99F6E4; border-left-color:#99F6E4; }
+  .eyebrow.center{ display:inline-block; border-left:none; border-bottom:3px solid var(--teal); padding-left:0; padding-bottom:4px; }
+
+  /* ---- Nav ---- */
+  header{
+    position:sticky; top:0; z-index:40;
+    background:rgba(248,250,252,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom:1px solid var(--border);
+  }
+  nav{display:flex; align-items:center; justify-content:space-between; padding:16px 0;}
+  .logo{display:flex; align-items:center; gap:10px; font-family:var(--display); font-weight:700; font-size:19px;}
+  .logo .mark{
+    width:30px; height:30px; border-radius:7px;
+    background: var(--teal);
+    display:flex; align-items:center; justify-content:center;
+    color:#fff; font-size:14px; font-weight:700;
+  }
+  .navlinks{display:flex; gap:30px; font-size:14.5px; color:var(--subtext);}
+  .navlinks a:hover{color:var(--text);}
+  .navcta{display:flex; gap:12px; align-items:center;}
+  @media(max-width:900px){ .navlinks{display:none;} }
+
+  .btn{
+    font-family:var(--body); font-weight:600; font-size:14px;
+    padding:11px 22px; border-radius:8px; border:1.5px solid transparent;
+    cursor:pointer; display:inline-flex; align-items:center; gap:8px;
+    transition: background .15s ease, border-color .15s ease, color .15s ease;
+  }
+  .btn-primary{background:var(--teal); color:#fff;}
+  .btn-primary:hover{background:var(--teal-hover);}
+  .btn-ghost{background:transparent; color:var(--teal); border-color:var(--border);}
+  .btn-ghost:hover{border-color:var(--teal);}
+  .btn-outline-white{background:transparent; color:#fff; border-color:rgba(255,255,255,0.5);}
+  .btn-outline-white:hover{border-color:#fff; background:rgba(255,255,255,0.08);}
+  .btn-sm{padding:8px 16px; font-size:13px;}
+
+  /* ---- Hero (solid deep teal, no gradient, no black) ---- */
+  .hero{
+    background: var(--teal-dark);
+    padding:80px 0 64px;
+    color:#fff;
+  }
+  .hero-grid{display:grid; grid-template-columns:1.05fr 0.95fr; gap:56px; align-items:center;}
+  @media(max-width:960px){ .hero-grid{grid-template-columns:1fr;} }
+  .hero h1{font-size:40px; margin-bottom:20px; color:#fff;}
+  .hero h1 .accent{color:#FDBA74;}
+  .hero p.lead{color:rgba(255,255,255,0.78); font-size:16.5px; max-width:54ch; margin-bottom:14px;}
+  .hero .cta-row{display:flex; gap:14px; margin-top:26px; flex-wrap:wrap;}
+  .hero .tagline{margin-top:24px; font-size:13px; color:#FDBA74; letter-spacing:0.02em; font-weight:600;}
+
+  /* ---- Hero conversation console (flat, no glow) ---- */
+  .console{
+    background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.16); border-radius:12px; padding:22px;
+  }
+  .console-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;}
+  .console-title{font-family:var(--mono); font-size:11px; color:rgba(255,255,255,0.55); letter-spacing:0.04em;}
+  .console-head .live{display:flex; align-items:center; gap:6px; font-family:var(--mono); font-size:11px; color:#86EFAC;}
+  .console-head .live::before{content:''; width:6px; height:6px; border-radius:50%; background:#86EFAC;}
+  .chatpane{
+    background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.12); border-radius:10px;
+    padding:16px; margin-bottom:16px;
+  }
+  .bubble{
+    max-width:82%; padding:9px 13px; border-radius:10px; font-size:12.5px; margin-bottom:10px; line-height:1.45;
+  }
+  .bubble.customer{ background:rgba(255,255,255,0.09); color:rgba(255,255,255,0.9); border-bottom-left-radius:3px; }
+  .bubble.ai{ background:rgba(56,189,248,0.16); border:1px solid rgba(56,189,248,0.35); color:#E0F2FE; margin-left:auto; border-bottom-right-radius:3px; }
+  .bubble .tag{display:block; font-family:var(--mono); font-size:9.5px; color:#7DD3FC; margin-bottom:4px; letter-spacing:0.03em;}
+  .console-stats{display:grid; grid-template-columns:repeat(3,1fr); gap:10px;}
+  .stat-box{background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.14); border-radius:8px; padding:10px 12px;}
+  .stat-box .label{font-family:var(--mono); font-size:10px; color:rgba(255,255,255,0.5); text-transform:uppercase; letter-spacing:0.02em;}
+  .stat-box .value{font-family:var(--mono); font-size:16px; color:#fff; margin-top:4px;}
+  .stat-box .value.up{color:#86EFAC;}
+  .stat-box .value.warn{color:#FDBA74;}
+
+  /* ---- trusted by strip ---- */
+  .trusted{padding:34px 0 4px;}
+  .trusted .label{text-align:center; font-family:var(--body); font-size:12.5px; font-weight:600; color:var(--subtext); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:22px;}
+  .trusted-row{display:flex; flex-wrap:wrap; justify-content:center; gap:12px;}
+  .trusted-row span{
+    font-family:var(--body); font-size:13.5px; color:var(--text);
+    border:1px solid var(--border); border-radius:8px; padding:8px 16px;
+    background:#fff;
+  }
+
+  /* ---- KPI strip ---- */
+  .kpi-strip{padding:20px 0 0;}
+  .kpi-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:18px;}
+  @media(max-width:760px){ .kpi-grid{grid-template-columns:1fr 1fr;} }
+  .kpi-card{
+    background:#fff; border:1px solid var(--border); border-radius:10px;
+    padding:24px 20px; text-align:center;
+  }
+  .kpi-card .num{font-family:var(--display); font-size:30px; font-weight:700; color:var(--teal);}
+  .kpi-card .kpi-label{font-size:13px; color:var(--subtext); margin-top:6px;}
+
+  /* ---- Generic sections ---- */
+  section{padding:76px 0;}
+  .section-head{max-width:660px; margin-bottom:44px;}
+  .section-head h2{font-size:28px; margin-bottom:14px;}
+  .section-head p{color:var(--subtext); font-size:16px;}
+
+  .intro-block{max-width:780px; margin:0 auto; text-align:center;}
+  .intro-block h2{font-size:26px; margin-bottom:18px;}
+  .intro-block p{color:var(--subtext); font-size:16.5px; margin-bottom:14px;}
+
+  /* ---- Cards / grid ---- */
+  .grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+  @media(max-width:860px){ .grid-3{grid-template-columns:1fr 1fr;} }
+  @media(max-width:640px){ .grid-3{grid-template-columns:1fr;} }
+
+  .card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:26px 24px;
+    transition: border-color .15s ease, box-shadow .15s ease;
+  }
+  .card:hover{box-shadow:0 8px 20px -12px rgba(15,118,110,0.18); border-color:#B9C6D6;}
+  .card .icon-badge{
+    width:34px; height:34px; border-radius:7px; margin-bottom:14px;
+    background:var(--bg); border:1px solid var(--border); display:flex; align-items:center; justify-content:center;
+    color:var(--teal); font-family:var(--mono); font-size:12px; font-weight:600;
+  }
+  .card h3{font-size:17px; margin-bottom:9px;}
+  .card p{color:var(--subtext); font-size:14.5px;}
+
+  /* ---- reveal on scroll ---- */
+  .reveal{opacity:0; transform:translateY(14px); transition:opacity .5s ease, transform .5s ease;}
+  .reveal.in{opacity:1; transform:none;}
+
+  /* ---- how it works ---- */
+  .phases{display:grid; grid-template-columns:repeat(4,1fr); gap:0;}
+  @media(max-width:860px){ .phases{grid-template-columns:1fr; gap:24px;} }
+  .phase{position:relative; padding:0 20px 0 0;}
+  .phase:not(:last-child)::after{
+    content:''; position:absolute; top:20px; right:-2px; width:calc(100% - 44px); height:1px;
+    background: var(--border);
+  }
+  @media(max-width:860px){ .phase:not(:last-child)::after{display:none;} }
+  .phase .ph-code{font-family:var(--mono); font-size:12px; color:var(--teal); margin-bottom:12px; display:block; font-weight:600;}
+  .phase h4{font-size:16.5px; margin-bottom:8px;}
+  .phase p{color:var(--subtext); font-size:14px;}
+
+  /* ---- AI core / pills ---- */
+  .pill-row{display:flex; flex-wrap:wrap; gap:10px;}
+  .pill{
+    font-family:var(--mono); font-size:13px; padding:8px 14px; border-radius:6px;
+    background:#fff; border:1px solid var(--border); color:var(--subtext);
+  }
+
+  /* ---- security (solid ocean band) ---- */
+  .security-band{
+    background: var(--ocean-dark);
+    border-radius:14px;
+    padding:52px 44px;
+    color:#fff;
+  }
+  .security-wrap{display:grid; grid-template-columns:1fr 1fr; gap:52px; align-items:start;}
+  @media(max-width:860px){ .security-wrap{grid-template-columns:1fr;} }
+  .security-band h2{color:#fff; font-size:26px; margin-bottom:14px;}
+  .security-band > .wrap > div > p{color:rgba(255,255,255,0.75); font-size:15.5px; margin-bottom:20px;}
+  .security-list li{list-style:none; padding:12px 0; border-bottom:1px solid rgba(255,255,255,0.16); font-size:15px; color:rgba(255,255,255,0.88); display:flex; gap:12px;}
+  .security-list li b{color:#fff; font-weight:600;}
+  .security-note{
+    background: rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.18);
+    border-radius:8px; padding:18px 20px; font-size:14.5px; color:rgba(255,255,255,0.85);
+  }
+  .security-note b{color:#fff;}
+
+  /* ---- why (icon cards) ---- */
+  .why-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+  @media(max-width:860px){ .why-grid{grid-template-columns:1fr 1fr;} }
+  @media(max-width:640px){ .why-grid{grid-template-columns:1fr;} }
+
+  /* ---- industries ---- */
+  .industry-list{display:flex; flex-wrap:wrap; gap:10px;}
+  .industry-list span{
+    font-size:14px; color:var(--text); border:1px solid var(--border); background:#fff;
+    border-radius:8px; padding:10px 16px;
+  }
+
+  /* ---- pricing ---- */
+  .price-card{
+    background:var(--card); border:1px solid var(--border); border-radius:12px;
+    padding:32px 24px; display:flex; flex-direction:column;
+  }
+  .price-card.feat{
+    border:2px solid var(--teal);
+    position:relative;
+  }
+  .price-card.feat::before{
+    content:'MOST POPULAR'; position:absolute; top:-12px; left:24px;
+    background:var(--teal); color:#fff; font-size:10px; font-weight:700; letter-spacing:0.06em;
+    padding:5px 12px; border-radius:20px;
+  }
+  .price-card .code{font-family:var(--mono); font-size:12px; color:var(--subtext); letter-spacing:0.04em; margin-bottom:6px;}
+  .price-card.feat .code{color:var(--teal);}
+  .price-card h3{font-size:21px; margin-bottom:8px;}
+  .price-card .desc{color:var(--subtext); font-size:14px; margin-bottom:20px;}
+  .price-card ul{list-style:none; margin-bottom:24px; flex-grow:1;}
+  .price-card li{padding:9px 0; border-top:1px solid var(--border); font-size:14px; color:var(--subtext);}
+  .price-card li:first-child{border-top:none;}
+  .price-card .btn{width:100%; justify-content:center;}
+
+  /* ---- FAQ ---- */
+  .faq-item{border-bottom:1px solid var(--border);}
+  .faq-q{
+    width:100%; text-align:left; background:none; border:none; color:var(--text);
+    font-family:var(--display); font-size:16.5px; font-weight:600;
+    padding:20px 0; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:20px;
+  }
+  .faq-q .icon{font-family:var(--mono); color:var(--teal); flex-shrink:0; transition:transform .2s ease;}
+  .faq-item.open .faq-q .icon{transform:rotate(45deg);}
+  .faq-a{max-height:0; overflow:hidden; transition:max-height .3s ease;}
+  .faq-a p{color:var(--subtext); font-size:15px; padding-bottom:20px; max-width:70ch;}
+
+  /* ---- about / vision ---- */
+  .about-grid{display:grid; grid-template-columns:1fr 1fr; gap:52px;}
+  @media(max-width:860px){ .about-grid{grid-template-columns:1fr;} }
+  .about-grid p{color:var(--subtext); font-size:15.5px; margin-bottom:14px;}
+  .vision-band{
+    background: #fff;
+    border:1px solid var(--border); border-radius:14px; padding:48px 40px; text-align:center;
+  }
+  .vision-band .eyebrow{margin-left:auto; margin-right:auto;}
+  .vision-band h2{font-size:25px; max-width:660px; margin:0 auto; font-weight:500; font-family:var(--body); line-height:1.5; color:var(--text);}
+
+  /* ---- contact / footer ---- */
+  .contact-band{
+    background: var(--teal-dark); border-radius:14px;
+    padding:56px 44px; text-align:center; color:#fff;
+  }
+  .contact-band h2{font-size:27px; margin-bottom:14px; color:#fff;}
+  .contact-band p{color:rgba(255,255,255,0.75); max-width:56ch; margin:0 auto 28px;}
+  .contact-band .cta-row{display:flex; justify-content:center; gap:14px; flex-wrap:wrap; margin-bottom:18px;}
+  .contact-band .btn-primary{background:#fff; color:var(--teal-dark);}
+  .contact-band .btn-primary:hover{background:#E6FFFA;}
+  .contact-band .email{font-family:var(--mono); font-size:14px; color:rgba(255,255,255,0.55);}
+
+  footer{padding:34px 0; border-top:1px solid var(--border);}
+  .footer-row{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;}
+  .footer-row .fmark{display:flex; align-items:center; gap:10px; color:var(--subtext); font-size:13.5px;}
+  .footer-row .flinks{display:flex; gap:24px; font-size:13.5px; color:var(--subtext);}
+  .footer-row .flinks a:hover{color:var(--text);}
+
+  /* ---- Modals ---- */
+  .modal-overlay{
+    position:fixed; inset:0; background:rgba(17,24,39,0.55);
+    display:none; align-items:flex-start; justify-content:center; z-index:100; padding:50px 20px; overflow-y:auto;
+  }
+  .modal-overlay.active{display:flex;}
+  .modal{
+    background:#fff; border:1px solid var(--border); border-radius:14px;
+    max-width:580px; width:100%; padding:34px 34px 30px; position:relative;
+  }
+  .modal-close{
+    position:absolute; top:16px; right:16px; background:none; border:none; color:var(--subtext);
+    font-size:22px; cursor:pointer; line-height:1; padding:4px;
+  }
+  .modal-close:hover{color:var(--text);}
+  .modal .eyebrow{margin-bottom:12px;}
+  .modal h3{font-size:22px; margin-bottom:8px;}
+  .modal .modal-sub{color:var(--subtext); font-size:14.5px; margin-bottom:24px;}
+  .field{margin-bottom:16px;}
+  .field label{display:block; font-size:13px; color:var(--subtext); margin-bottom:6px; font-weight:500;}
+  .field input, .field select, .field textarea{
+    width:100%; background:var(--bg); border:1px solid var(--border); border-radius:7px;
+    padding:11px 13px; color:var(--text); font-family:var(--body); font-size:14.5px;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus{border-color:var(--teal); background:#fff;}
+  .field textarea{resize:vertical; min-height:76px;}
+  .field-row{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  @media(max-width:480px){ .field-row{grid-template-columns:1fr;} }
+  .modal-submit{width:100%; justify-content:center; margin-top:8px;}
+  .success-view{display:none; text-align:center; padding:16px 0;}
+  .success-view.active{display:block;}
+  .success-view .check{
+    width:50px; height:50px; border-radius:50%; background:#DCFCE7; color:var(--success);
+    display:flex; align-items:center; justify-content:center; margin:0 auto 20px; font-size:22px; font-weight:700;
+  }
+  .success-view h3{margin-bottom:12px;}
+  .success-view p{color:var(--subtext); font-size:14.5px; max-width:42ch; margin:0 auto;}
+  .form-view.hidden{display:none;}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a href="#" class="logo"><span class="mark">S</span>SupportGenius AI</a>
+    <div class="navlinks">
+      <a href="#platform">Platform</a>
+      <a href="#industries">Industries</a>
+      <a href="#security">Security</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div class="navcta">
+      <button class="btn btn-ghost btn-sm" data-open="sales">Contact Sales</button>
+      <button class="btn btn-primary btn-sm" data-open="demo">Request a Demo</button>
+    </div>
+  </nav>
+</header>
+
+<!-- ============ HERO (solid deep teal, no gradient) ============ -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow on-dark">Customer Support Intelligence</span>
+      <h1>Deliver faster support. <span class="accent">Delight every customer.</span></h1>
+      <p class="lead">SupportGenius AI is an enterprise AI platform that helps organizations automate customer support, assist service agents, streamline ticket management, and generate actionable service insights using artificial intelligence and machine learning.</p>
+      <p class="lead">Designed for customer support teams and service operations leaders, SupportGenius AI transforms customer conversations into intelligent workflows that improve response times, increase resolution rates, and elevate customer experiences.</p>
+      <div class="cta-row">
+        <button class="btn btn-primary" data-open="demo" style="background:#fff; color:var(--teal-dark);">Request a Demo</button>
+        <button class="btn btn-outline-white" data-open="sales">Contact Sales</button>
+      </div>
+      <div class="tagline">RESOLVE FASTER. EMPOWER AGENTS. SCALE EXCEPTIONAL SUPPORT.</div>
+    </div>
+    <div class="console">
+      <div class="console-head">
+        <span class="console-title">AGENT COPILOT — LIVE TICKET #4821</span>
+        <span class="live">Live</span>
+      </div>
+      <div class="chatpane">
+        <div class="bubble customer">"My invoice shows the wrong plan tier — can someone fix this before renewal?"</div>
+        <div class="bubble ai"><span class="tag">AI SUGGESTED REPLY · 96% CONFIDENCE</span>Confirmed — this account is on the wrong tier due to a mid-cycle upgrade. Proposed fix: apply prorated credit and correct plan code.</div>
+      </div>
+      <div class="console-stats">
+        <div class="stat-box"><div class="label">Sentiment</div><div class="value warn">Frustrated</div></div>
+        <div class="stat-box"><div class="label">First Response</div><div class="value up">-42%</div></div>
+        <div class="stat-box"><div class="label">Auto-Resolved</div><div class="value">61%</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ KPI STRIP ============ -->
+<section class="kpi-strip">
+  <div class="wrap">
+    <div class="kpi-grid reveal">
+      <div class="kpi-card"><div class="num" data-count="42" data-suffix="%">0%</div><div class="kpi-label">Faster first response time</div></div>
+      <div class="kpi-card"><div class="num" data-count="61" data-suffix="%">0%</div><div class="kpi-label">Tickets auto-resolved</div></div>
+      <div class="kpi-card"><div class="num" data-count="99.7" data-suffix="%" data-decimals="1">0%</div><div class="kpi-label">Platform uptime</div></div>
+      <div class="kpi-card"><div class="num" data-count="45" data-suffix="+">0+</div><div class="kpi-label">Help desk &amp; CRM integrations</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRUSTED BY ============ -->
+<section class="trusted">
+  <div class="wrap">
+    <div class="label reveal">Trusted by Customer-Centric Organizations</div>
+    <div class="trusted-row reveal">
+      <span>SaaS Companies</span>
+      <span>Financial Services</span>
+      <span>Healthcare Organizations</span>
+      <span>E-commerce Businesses</span>
+      <span>Telecommunications</span>
+      <span>Technology Companies</span>
+      <span>Professional Services</span>
+      <span>Enterprise Customer Support Teams</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INTRO ============ -->
+<section>
+  <div class="wrap">
+    <div class="intro-block reveal">
+      <span class="eyebrow center">The Problem</span>
+      <h2>The enterprise customer support intelligence platform</h2>
+      <p>Modern support teams manage thousands of conversations across email, chat, portals, and messaging platforms every day.</p>
+      <p>Manual routing, repetitive responses, fragmented knowledge, and limited visibility often lead to slower response times and inconsistent customer experiences.</p>
+      <p>SupportGenius AI combines artificial intelligence, machine learning, and intelligent automation to help organizations resolve customer issues faster while giving agents the insights they need to deliver exceptional service.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CAPABILITIES ============ -->
+<section id="platform">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Capabilities</span>
+      <h2>Everything you need in one AI platform</h2>
+      <p>Six connected modules, one intelligence layer across every conversation.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card reveal"><span class="icon-badge">01</span><h3>AI Ticket Intelligence</h3><p>Automatically classify, prioritize, and route support tickets using machine learning. Reduce manual triage and get every request to the right team quickly.</p></div>
+      <div class="card reveal"><span class="icon-badge">02</span><h3>AI Agent Copilot</h3><p>Give agents real-time response suggestions, knowledge recommendations, conversation summaries, and next-best actions while they assist customers.</p></div>
+      <div class="card reveal"><span class="icon-badge">03</span><h3>Intelligent Knowledge Management</h3><p>Transform internal documentation into an AI-powered knowledge base that helps agents and customers find accurate answers faster.</p></div>
+      <div class="card reveal"><span class="icon-badge">04</span><h3>Customer Sentiment Analysis</h3><p>Analyze conversations in real time to identify sentiment, urgency, and satisfaction trends. Address escalations before they become critical.</p></div>
+      <div class="card reveal"><span class="icon-badge">05</span><h3>Workflow Automation</h3><p>Automate repetitive workflows including ticket routing, follow-ups, SLA monitoring, escalation management, and resolution tracking.</p></div>
+      <div class="card reveal"><span class="icon-badge">06</span><h3>Executive Service Dashboard</h3><p>Monitor ticket volumes, first-response times, SLA performance, CSAT, resolution rates, and agent productivity in one place.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Platform Flow</span>
+      <h2>How SupportGenius AI works</h2>
+      <p>From connected support systems to a confirmed recommendation — four steps, continuously running.</p>
+    </div>
+    <div class="phases">
+      <div class="phase reveal"><span class="ph-code">STEP 01</span><h4>Connect</h4><p>Securely integrate help desk platforms, CRM systems, communication channels, and knowledge bases using API-first architecture.</p></div>
+      <div class="phase reveal"><span class="ph-code">STEP 02</span><h4>Analyze</h4><p>Machine learning continuously evaluates customer conversations, support operations, and historical ticket data.</p></div>
+      <div class="phase reveal"><span class="ph-code">STEP 03</span><h4>Recommend</h4><p>Generate intelligent routing decisions, response suggestions, knowledge recommendations, and operational insights.</p></div>
+      <div class="phase reveal"><span class="ph-code">STEP 04</span><h4>Optimize</h4><p>Continuously improve service workflows through AI-powered automation and predictive analytics.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AI AT THE CORE ============ -->
+<section>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Under the Hood</span>
+      <h2>Built with AI at the core</h2>
+      <p>SupportGenius AI runs on a cloud-native, enterprise-grade AI stack — built to process high-volume conversational data at scale, and to fit inside the identity, compliance, and infrastructure standards enterprise IT teams already run on.</p>
+    </div>
+    <div class="pill-row reveal">
+      <span class="pill">Machine Learning</span>
+      <span class="pill">Natural Language Processing</span>
+      <span class="pill">Large Language Models</span>
+      <span class="pill">Conversational AI</span>
+      <span class="pill">Sentiment Analysis</span>
+      <span class="pill">Intelligent Ticket Classification</span>
+      <span class="pill">Knowledge Retrieval</span>
+      <span class="pill">Predictive Service Analytics</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECURITY (solid ocean blue band) ============ -->
+<section id="security">
+  <div class="wrap">
+    <div class="security-band reveal">
+      <div class="security-wrap">
+        <div>
+          <span class="eyebrow on-dark" style="color:#BAE6FD; border-left-color:#BAE6FD;">Trust &amp; Compliance</span>
+          <h2>Enterprise security</h2>
+          <p>Customer data deserves enterprise-grade protection. SupportGenius AI is built using modern cloud-native security principles from the ground up.</p>
+          <div class="security-note">
+            <b>Runs where your enterprise already runs.</b> SupportGenius AI deploys on high-availability cloud infrastructure with global region redundancy, and integrates with the identity providers, single sign-on, and productivity tools — including Microsoft 365, Teams, and Power BI — that enterprise IT and support teams already rely on.
+          </div>
+        </div>
+        <ul class="security-list">
+          <li><b>Role-Based Access Control</b></li>
+          <li><b>End-to-End Data Encryption</b></li>
+          <li><b>Secure APIs</b> — API-first, token-based architecture</li>
+          <li><b>Identity &amp; Access Management</b> — enterprise SSO / SAML federation</li>
+          <li><b>Audit Logging</b> — full operational traceability</li>
+          <li><b>Continuous Monitoring</b></li>
+          <li><b>High Availability Cloud Infrastructure</b></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY ============ -->
+<section>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">The Case for SupportGenius</span>
+      <h2>Why organizations choose SupportGenius AI</h2>
+    </div>
+    <div class="why-grid reveal">
+      <div class="card"><span class="icon-badge">✓</span><h3>Resolve Issues Faster</h3><p>Automate ticket classification and provide agents with AI-powered recommendations.</p></div>
+      <div class="card"><span class="icon-badge">✓</span><h3>Improve Customer Satisfaction</h3><p>Deliver faster, more consistent, and more personalized support experiences.</p></div>
+      <div class="card"><span class="icon-badge">✓</span><h3>Empower Support Teams</h3><p>Reduce repetitive work while helping agents make better decisions in real time.</p></div>
+      <div class="card"><span class="icon-badge">✓</span><h3>Increase Operational Efficiency</h3><p>Automate workflows and gain visibility into support performance through AI-driven analytics.</p></div>
+      <div class="card"><span class="icon-badge">✓</span><h3>Scale Global Customer Operations</h3><p>Support multiple teams, business units, languages, and service channels from one enterprise platform.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INDUSTRIES ============ -->
+<section id="industries">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Who We Serve</span>
+      <h2>Industries we serve</h2>
+    </div>
+    <div class="industry-list reveal">
+      <span>B2B SaaS</span>
+      <span>Financial Services</span>
+      <span>Healthcare</span>
+      <span>Telecommunications</span>
+      <span>E-commerce</span>
+      <span>Technology</span>
+      <span>Education</span>
+      <span>Logistics</span>
+      <span>Government</span>
+      <span>Professional Services</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section id="pricing">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Plans</span>
+      <h2>Pricing</h2>
+      <p>Every plan is scoped to your ticket volume, agents, and channels — talk to our team for a tailored quote.</p>
+    </div>
+    <div class="grid-3">
+      <div class="price-card reveal">
+        <span class="code">SG-100</span>
+        <h3>Professional</h3>
+        <p class="desc">For growing customer support teams.</p>
+        <ul>
+          <li>AI Ticket Routing</li>
+          <li>Support Dashboards</li>
+          <li>Standard Integrations</li>
+          <li>Email Support</li>
+        </ul>
+        <button class="btn btn-ghost" data-open="sales">Contact Sales</button>
+      </div>
+      <div class="price-card feat reveal">
+        <span class="code">SG-200</span>
+        <h3>Business</h3>
+        <p class="desc">For scaling service organizations.</p>
+        <ul>
+          <li>AI Agent Copilot</li>
+          <li>Knowledge Intelligence</li>
+          <li>Workflow Automation</li>
+          <li>API Access</li>
+          <li>Priority Support</li>
+        </ul>
+        <button class="btn btn-primary" data-open="sales">Contact Sales</button>
+      </div>
+      <div class="price-card reveal">
+        <span class="code">SG-300</span>
+        <h3>Enterprise</h3>
+        <p class="desc">For large organizations managing enterprise customer support.</p>
+        <ul>
+          <li>Custom AI Models</li>
+          <li>Enterprise Integrations</li>
+          <li>Dedicated Infrastructure Options</li>
+          <li>Advanced Security Controls</li>
+          <li>Technical Account Management</li>
+        </ul>
+        <button class="btn btn-ghost" data-open="sales">Talk to Enterprise Sales</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">FAQ</span>
+      <h2>Frequently asked questions</h2>
+    </div>
+    <div class="reveal">
+      <div class="faq-item">
+        <button class="faq-q">What is SupportGenius AI?<span class="icon">+</span></button>
+        <div class="faq-a"><p>SupportGenius AI is an AI-powered customer support intelligence platform that helps organizations automate service operations, improve agent productivity, and deliver better customer experiences.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Can SupportGenius AI integrate with our existing support systems?<span class="icon">+</span></button>
+        <div class="faq-a"><p>Yes. SupportGenius AI uses an API-first architecture and integrates with modern CRM platforms, help desk software, communication tools, and enterprise business applications.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Is SupportGenius AI cloud-based?<span class="icon">+</span></button>
+        <div class="faq-a"><p>Yes. SupportGenius AI is delivered as a scalable enterprise B2B SaaS platform built on secure cloud-native infrastructure.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Can the platform support multiple teams and locations?<span class="icon">+</span></button>
+        <div class="faq-a"><p>Yes. SupportGenius AI supports enterprise deployments across multiple teams, regions, and customer service operations with configurable permissions and centralized management.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT / VISION ============ -->
+<section>
+  <div class="wrap">
+    <div class="about-grid reveal" style="margin-bottom:64px;">
+      <div>
+        <span class="eyebrow">About</span>
+        <h2 style="font-size:25px; margin-bottom:16px;">About SupportGenius AI</h2>
+        <p>SupportGenius AI is building the next generation of enterprise customer support intelligence.</p>
+        <p>Our mission is to help organizations transform customer service through practical artificial intelligence that empowers support teams, automates repetitive work, and delivers exceptional customer experiences.</p>
+        <p>Founded by an underrepresented entrepreneur committed to expanding access to enterprise AI innovation, SupportGenius AI develops intelligent solutions that help businesses provide faster, smarter, and more scalable customer support.</p>
+      </div>
+    </div>
+    <div class="vision-band reveal">
+      <span class="eyebrow center">Vision</span>
+      <h2>To become the intelligence layer powering the world's most trusted customer support organizations.</h2>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section>
+  <div class="wrap">
+    <div class="contact-band reveal">
+      <h2>Ready to transform customer support with AI?</h2>
+      <p>Whether you're looking to automate service operations, empower your support teams, or deliver exceptional customer experiences, SupportGenius AI is ready to help. Schedule a personalized demonstration and see how AI-powered support intelligence can help you scale faster while delivering world-class service.</p>
+      <div class="cta-row">
+        <button class="btn btn-primary" data-open="demo">Request a Demo</button>
+        <button class="btn btn-outline-white" data-open="sales">Contact Sales</button>
+      </div>
+      <div class="email">hello@supportgeniusai.online</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-row">
+    <div class="fmark"><span class="mark" style="width:20px;height:20px;font-size:11px; background:var(--teal); border-radius:5px; color:#fff; display:inline-flex; align-items:center; justify-content:center;">S</span> SupportGenius AI — Enterprise Customer Support Intelligence</div>
+    <div class="flinks">
+      <a href="#platform">Platform</a>
+      <a href="#security">Security</a>
+      <a href="#pricing">Pricing</a>
+      <a href="mailto:hello@supportgeniusai.online">hello@supportgeniusai.online</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ DEMO MODAL ============ -->
+<div class="modal-overlay" id="overlay-demo">
+  <div class="modal">
+    <button class="modal-close" data-close="demo">&times;</button>
+    <div class="form-view" id="form-view-demo">
+      <span class="eyebrow">Demo Request</span>
+      <h3>Experience SupportGenius AI in action</h3>
+      <p class="modal-sub">Discover how AI can help your organization automate customer support, improve agent productivity, and deliver exceptional service experiences.</p>
+      <form id="demoForm">
+        <div class="field-row">
+          <div class="field"><label>Full Name</label><input type="text" required></div>
+          <div class="field"><label>Work Email</label><input type="email" required></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label>Company Name</label><input type="text" required></div>
+          <div class="field"><label>Job Title</label><input type="text"></div>
+        </div>
+        <div class="field">
+          <label>Industry</label>
+          <select required>
+            <option value="">Select one</option>
+            <option>B2B SaaS</option>
+            <option>Financial Services</option>
+            <option>Healthcare</option>
+            <option>Telecommunications</option>
+            <option>E-commerce</option>
+            <option>Technology</option>
+            <option>Education</option>
+            <option>Logistics</option>
+            <option>Government</option>
+            <option>Professional Services</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>What would you like to use SupportGenius AI for?</label>
+          <textarea placeholder="Describe your customer support challenges, service goals, or operational priorities." required></textarea>
+        </div>
+        <div class="field-row">
+          <div class="field"><label>Preferred Demo Date</label><input type="date"></div>
+          <div class="field"><label>Additional Notes <span style="color:var(--subtext);">(optional)</span></label><input type="text"></div>
+        </div>
+        <button type="submit" class="btn btn-primary modal-submit">Request Demo</button>
+      </form>
+    </div>
+    <div class="success-view" id="success-view-demo">
+      <div class="check">✓</div>
+      <h3>Thank you for requesting a demonstration of SupportGenius AI</h3>
+      <p>We've received your request successfully. A member of our team will contact you using the information you provided to confirm your preferred demo date and discuss your organization's customer support objectives.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ SALES MODAL ============ -->
+<div class="modal-overlay" id="overlay-sales">
+  <div class="modal">
+    <button class="modal-close" data-close="sales">&times;</button>
+    <div class="form-view" id="form-view-sales">
+      <span class="eyebrow">Sales Inquiry</span>
+      <h3>Speak with our enterprise team</h3>
+      <p class="modal-sub">Whether you're exploring AI-powered customer service, improving support operations, or planning an enterprise deployment, our specialists are ready to help.</p>
+      <form id="salesForm">
+        <div class="field-row">
+          <div class="field"><label>Full Name</label><input type="text" required></div>
+          <div class="field"><label>Business Email</label><input type="email" required></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label>Company Name</label><input type="text" required></div>
+          <div class="field"><label>Job Title</label><input type="text"></div>
+        </div>
+        <div class="field">
+          <label>Organization Size</label>
+          <select required>
+            <option value="">Select one</option>
+            <option>1–50 employees</option>
+            <option>51–200 employees</option>
+            <option>201–1,000 employees</option>
+            <option>1,000+ employees</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>How can we help?</label>
+          <textarea placeholder="Tell us about your customer service goals, support challenges, or deployment requirements." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary modal-submit">Contact Sales</button>
+      </form>
+    </div>
+    <div class="success-view" id="success-view-sales">
+      <div class="check">✓</div>
+      <h3>Thank you for contacting SupportGenius AI</h3>
+      <p>Your inquiry has been received successfully. One of our enterprise specialists will contact you shortly using the information you provided to discuss your requirements and answer any questions you may have.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ---- Modal handling ----
+  document.querySelectorAll('[data-open]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const key = btn.getAttribute('data-open');
+      document.getElementById('overlay-'+key).classList.add('active');
+      document.body.style.overflow='hidden';
+    });
+  });
+  document.querySelectorAll('[data-close]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const key = btn.getAttribute('data-close');
+      document.getElementById('overlay-'+key).classList.remove('active');
+      document.body.style.overflow='';
+    });
+  });
+  document.querySelectorAll('.modal-overlay').forEach(ov=>{
+    ov.addEventListener('click', (e)=>{
+      if(e.target === ov){ ov.classList.remove('active'); document.body.style.overflow=''; }
+    });
+  });
+  document.addEventListener('keydown', (e)=>{
+    if(e.key === 'Escape'){
+      document.querySelectorAll('.modal-overlay.active').forEach(ov=>{
+        ov.classList.remove('active'); document.body.style.overflow='';
+      });
+    }
+  });
+
+  // ---- Form submit (front-end only) ----
+  // NOTE: Wire these to a form backend such as Formspree by adding an action/fetch call here.
+  function handleSubmit(formId, formViewId, successViewId){
+    const form = document.getElementById(formId);
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      document.getElementById(formViewId).classList.add('hidden');
+      document.getElementById(successViewId).classList.add('active');
+    });
+  }
+  handleSubmit('demoForm', 'form-view-demo', 'success-view-demo');
+  handleSubmit('salesForm', 'form-view-sales', 'success-view-sales');
+
+  // ---- Scroll reveal ----
+  const observer = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){ entry.target.classList.add('in'); observer.unobserve(entry.target); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el=> observer.observe(el));
+
+  // ---- FAQ accordion ----
+  document.querySelectorAll('.faq-item').forEach(item=>{
+    const q = item.querySelector('.faq-q');
+    const a = item.querySelector('.faq-a');
+    q.addEventListener('click', ()=>{
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(o=>{
+        o.classList.remove('open'); o.querySelector('.faq-a').style.maxHeight = null;
+      });
+      if(!isOpen){
+        item.classList.add('open');
+        a.style.maxHeight = a.scrollHeight + 'px';
+      }
+    });
+  });
+
+  // ---- Animated KPI counters ----
+  const kpiObserver = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        const el = entry.target;
+        const target = parseFloat(el.getAttribute('data-count'));
+        const suffix = el.getAttribute('data-suffix') || '';
+        const decimals = parseInt(el.getAttribute('data-decimals') || '0');
+        const duration = 1200;
+        const start = performance.now();
+        function tick(now){
+          const progress = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const val = target * eased;
+          el.textContent = val.toFixed(decimals) + suffix;
+          if(progress < 1){ requestAnimationFrame(tick); }
+          else { el.textContent = target.toFixed(decimals) + suffix; }
+        }
+        requestAnimationFrame(tick);
+        kpiObserver.unobserve(el);
+      }
+    });
+  }, { threshold: 0.4 });
+  document.querySelectorAll('.kpi-card .num').forEach(el => kpiObserver.observe(el));
+</script>
+
+</body>
+</html>
